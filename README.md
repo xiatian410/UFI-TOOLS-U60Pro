@@ -1,5 +1,7 @@
 # UFI-TOOLS U60Pro
 
+> **许可说明：** 本项目新增原创内容采用[非商业使用与用途限制许可证 1.0](LICENSE)，允许非商业使用、修改与免费分享，禁止商业用途（含企业内部业务使用）及恶意滥用。属于源码可见许可，不是 OSI 定义的开源许可。上游及既有 MIT 授权继续有效，见[第三方声明](THIRD_PARTY_NOTICES.md)。
+
 面向**中兴 U60Pro(内部型号 MU5250)5G 随身 WiFi** 的功能管理工具。
 
 以 root 守护进程运行在设备的 OpenWrt(zwrt)系统上,对外提供网页控制台(默认 `http://<设备IP>:2333`),用来管理网络、WiFi、短信、流量、插件、终端等。后端 Go,前端原生 JS,前端经 `go:embed` 与后端打包成**同一个二进制**——部署只需推送一个可执行文件,支持交叉编译 `linux/arm64`(纯 Go,`CGO_ENABLED=0`)。
@@ -95,6 +97,9 @@
 环境:任意平台 + Go 1.25+ 工具链,交叉编译 `linux/arm64`(纯 Go,`CGO_ENABLED=0`)。
 
 ```bash
+# 0. 如修改过许可文本，先重新生成网页许可副本（需要 Python 3）
+python scripts/sync_licenses.py
+
 # 1. 先把前端同步到 go:embed 目录:web-page-main/ → internal/webembed/web-page-main/
 # 2. 交叉编译(构建号注入 AppVersionCode,可用当前日期)
 CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath \
@@ -173,4 +178,30 @@ U60Pro 固件未开放部分设置通道,以下功能为工具层面的实现:
 
 ## 许可证 / 致谢
 
-本项目衍生自 [kanoqwq/UFI-TOOLS](https://github.com/kanoqwq/UFI-TOOLS)(MIT License),感谢原作者与社区贡献。使用涉及刷写、插件、网络等操作,请自行评估风险并备份数据。
+自首次引入[《UFI-TOOLS-U60Pro 非商业使用与用途限制许可证 1.0》](LICENSE)的提交起，
+本项目由版权持有人提供的新增原创内容与后续原创修改按该协议授权。
+切换前基线为 [`ce07465aba0aa00df79484a6c4c21d983c48c32d`](https://github.com/xiatian410/UFI-TOOLS-U60Pro/tree/ce07465aba0aa00df79484a6c4c21d983c48c32d)。
+该基线及此前按 MIT 发布的内容保留其 MIT 授权，新协议不追溯撤销原有权利。
+
+| 范围 | 规则（以 LICENSE 全文为准） |
+| --- | --- |
+| 允许用途 | 个人非商业使用、学习、教学、研究，以及经授权的非商业设备管理和安全测试 |
+| 商业用途 | 禁止软件销售、收费刷机或维修、随设备预装销售、付费远程管理、广告或会员变相收费，以及企业内部业务使用 |
+| 恶意用途 | 禁止未经授权控制设备、窃取短信或凭据、破坏数据、恶意干扰网络、部署恶意程序等行为 |
+| 修改与分享 | 允许免费分发修改版，须保留版权、许可证、第三方声明和修改说明；本协议不强制公开源码 |
+| 第三方内容 | 继续遵循各自许可证，新限制不改变第三方或旧版 MIT 授权 |
+
+本项目衍生自 [kanoqwq/UFI-TOOLS](https://github.com/kanoqwq/UFI-TOOLS)，感谢原作者与社区贡献。
+上游 MIT 许可和 `Copyright (c) [2025] [Minikano]` 声明全文保存在
+[LICENSES/UFI-TOOLS-MIT.txt](LICENSES/UFI-TOOLS-MIT.txt)。Go 依赖、前端库及 ttyd 的
+适用范围和许可记录见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+项目的新许可包含用途限制，属于源码可见许可，不属于 OSI 定义的开源许可。
+请在分发包中附带 `LICENSE`、`THIRD_PARTY_NOTICES.md` 和 `LICENSES/`；程序也会通过
+现有 `go:embed` 内嵌完整许可页面，可从页面底部“许可证 / Licenses”查看。
+更新许可文本后运行 `python scripts/sync_licenses.py`，并同步前端构建副本。
+
+新贡献应遵守贡献内容适用的许可，并注明引入的第三方内容及其来源；
+不要移除旧代码或第三方代码中的原有版权和许可声明。
+本次切换的生效边界和发布说明见 [LICENSE_CHANGE.md](LICENSE_CHANGE.md)。
+使用涉及刷写、插件、网络等操作，请确认授权、评估风险并备份数据。
