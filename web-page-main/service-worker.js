@@ -1,9 +1,9 @@
 
-// Auth mode changes must not reuse a same-version legacy shell cache.
-const CACHE_NAME = 'ufi_tools_sw_cache_v6__SW_VERSION__';
+// License updates must not reuse the previous shell and terms cache.
+const CACHE_NAME = 'ufi_tools_sw_cache_v7__SW_VERSION__';
 
 const PRECACHE = [
-  '/', '/index.html', '/manifest.json', '/favicon.webp',
+  '/', '/index.html', '/licenses.html', '/manifest.json', '/favicon.webp',
   '/style/style.css',
   '/script/polyfill.min.js', '/script/requests.js',
   '/script/lib/crypto.js', '/script/lib/sortable.js',
@@ -38,7 +38,7 @@ self.addEventListener('activate', event => {
 function isStaticAsset(url) {
   if (url.origin !== self.location.origin) return false;
   const p = url.pathname;
-  if (p === '/' || p === '/index.html' || p === '/manifest.json' || p === '/favicon.webp') return true;
+  if (p === '/' || p === '/index.html' || p === '/licenses.html' || p === '/manifest.json' || p === '/favicon.webp') return true;
   return /^\/(script|style|icons)\//.test(p);
 }
 
