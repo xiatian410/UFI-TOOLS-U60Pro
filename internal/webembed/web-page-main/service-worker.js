@@ -1,6 +1,6 @@
 
 // License updates must not reuse the previous shell and terms cache.
-const CACHE_NAME = 'ufi_tools_sw_cache_v7__SW_VERSION__';
+const CACHE_NAME = 'ufi_tools_sw_cache_v8__SW_VERSION__';
 
 const PRECACHE = [
   '/', '/index.html', '/licenses.html', '/manifest.json', '/favicon.webp',
