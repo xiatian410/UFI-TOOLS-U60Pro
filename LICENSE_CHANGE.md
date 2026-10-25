@@ -1,34 +1,59 @@
-# 许可证切换说明
+# License transition and English revision
 
-变更日期：2026-10-26（Asia/Shanghai）  
-修改者：夏天（xiatian410）  
-新协议：UFI-TOOLS-U60Pro 非商业使用与用途限制许可证 1.0
+Updated: 2026-10-26 (Asia/Shanghai)  
+Maintainer: 夏天 (xiatian410)  
+Current license: UFI-TOOLS-U60Pro Noncommercial Use and Use Restrictions License 1.1
 
-## 生效边界
+## Recorded boundary
 
-以首次引入上述许可证的 Git 提交作为生效点，无需依赖日期或应用显示版本。
-本项目应用版本固定为 `0.3.0`，不能仅凭此字符串判断适用许可证。
-切换前基线为 `ce07465aba0aa00df79484a6c4c21d983c48c32d`。
-该基线及此前按 MIT 发布的内容仍享有原授权，新协议约束切换后的新增原创
-内容与原创修改，不会仅因旧内容出现在新版本中就收回其原授权。
+| Event | Revision / record |
+| --- | --- |
+| Last baseline before the noncommercial license | `ce07465aba0aa00df79484a6c4c21d983c48c32d` |
+| First introduction of license 1.0 | `1c9c53df2649a805facbb0e1276f681e7189db3e` |
+| Merge of the original license change | PR #1, merge commit `cc108d80514bc608388360aa5f7b75a7ad78fde8` |
+| Authoritative English revision 1.1 | The commit first introducing version 1.1 of the root `LICENSE` |
 
-## 本次变化
+The displayed application version is fixed at `0.3.0`, so that string alone cannot
+identify the applicable license. Consult the license shipped with the specific release.
 
-- 新增原创内容允许非商业使用、修改与免费分享，禁止商业用途，包括企业内部业务使用。
-- 列明未经授权控制设备、窃取数据和恶意破坏等禁止行为；正常的经授权非商业维护与测试仍允许。
-- 保留历史 MIT 许可、上游版权及许可全文，并单独列出第三方依赖。
-- 更新 README 和中、英、日、越四种语言的用户协议许可说明，移除“闭源、不开放源码”表述。
-- 增加可从设备网页底部访问的完整许可页面，随程序内嵌；更新 PWA 缓存版本。
-- 不改变现有用户协议确认记录，不将旧确认记录解释为对新协议的同意。
+Material previously released under MIT retains its existing permissions. The
+noncommercial boundary covers applicable subsequent original contributions and
+original modifications, not upstream or third-party material merely carried into
+a new release. Previously received version 1.0 permissions are not revoked by 1.1.
+Its exact Chinese text is archived in
+[LICENSES/history/UFI-TOOLS-U60Pro-1.0-zh.txt](LICENSES/history/UFI-TOOLS-U60Pro-1.0-zh.txt).
 
-## 发布说明（供发布该变更的版本使用）
+## Version 1.1 changes
 
-本版本引入《UFI-TOOLS-U60Pro 非商业使用与用途限制许可证 1.0》。
-新增原创内容允许非商业使用、修改和免费分享，禁止商业用途（包括企业内部业务使用）
-及恶意滥用。上游、第三方以及此前按 MIT 发布的内容继续遵循原许可证。
-完整条款及第三方声明可从设备网页底部“许可证 / Licenses”查看。
+- Publish an authoritative English license, retaining the noncommercial and
+  prohibited-misuse policy and the exceptions for existing grants.
+- Translate the main README, third-party inventory, transition notice, and device
+  license page into English. Keep original copyright and historical license texts intact.
+- Add [UPSTREAM.md](UPSTREAM.md) with attribution to kanoqwq/Minikano and the upstream
+  community, the two upstream editions, frontend provenance evidence, adaptations,
+  and an explicit distinction between the comparison snapshot and the unknown import revision.
+- Update localized summaries to refer to the authoritative English version and
+  upstream attribution; preserve unrelated UI translations and existing acceptance records.
+- Refresh embedded copies and the PWA cache. Device-management behavior is unchanged.
 
-源码分发须保留根目录 `LICENSE`、`THIRD_PARTY_NOTICES.md` 和 `LICENSES/`。
-二进制包也应随附这些文件；现有内嵌网页同时提供许可全文。
-发布前如更新任何许可文件，运行 `python scripts/sync_licenses.py` 并按 README
-同步前端资源。第三方预编译资源的来源限制见 `THIRD_PARTY_NOTICES.md`。
+## Release-note text
+
+This release includes version 1.1 of the UFI-TOOLS-U60Pro Noncommercial Use and Use
+Restrictions License in English. Covered original contributions may be used,
+modified, and shared without charge for noncommercial purposes. Commercial uses,
+including internal enterprise business use, and specified malicious or unauthorized
+uses are prohibited. Existing MIT, upstream, third-party, and version 1.0 grants
+remain effective. See the device's **Licenses** page for complete terms and notices.
+
+UFI-TOOLS-U60Pro is an independent U60Pro/OpenWrt adaptation of
+[kanoqwq/UFI-TOOLS](https://github.com/kanoqwq/UFI-TOOLS), not an official upstream
+release. The upstream MIT license and Minikano attribution are preserved.
+
+## Packaging
+
+Include `LICENSE`, `THIRD_PARTY_NOTICES.md`, `UPSTREAM.md`, and `LICENSES/` with releases.
+The embedded license page also includes these texts. Regenerate it using
+`python scripts/sync_licenses.py` and verify it with `--check`.
+Refer to the third-party inventory before releasing prebuilt resources whose exact
+build provenance has not been recorded. Existing acceptance records are not treated
+as evidence that users accepted the revised license.
